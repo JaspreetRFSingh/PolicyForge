@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.policyforge.grpc";
+option java_outer_classname = "PolicyForgeProto";
+
+package policyforge;
+
+service PolicyDecisionService {
+  rpc IsAuthorized (AuthorizationRequest) returns (AuthorizationResponse) {}
+  rpc BatchIsAuthorized (BatchAuthorizationRequest) returns (BatchAuthorizationResponse) {}
+}
+
+message AuthorizationRequest {
+  string subject_id = 1;
+  string action = 2;
+  string resource = 3;
+  map<string, string> context = 4;
+  string token = 5;
+}
+
+message AuthorizationResponse {
+  bool allowed = 1;
+  string reason = 2;
+  repeated string matched_policies = 3;
+  int64 evaluation_time_ms = 4;
+}
+
+message BatchAuthorizationRequest {
+  repeated AuthorizationRequest requests = 1;
+}
+
+message BatchAuthorizationResponse {
+  repeated AuthorizationResponse responses = 1;
+}
