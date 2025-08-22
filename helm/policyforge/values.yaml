@@ -1,0 +1,42 @@
+replicaCount: 3
+
+image:
+  repository: policyforge
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  httpPort: 8080
+  grpcPort: 9090
+
+resources:
+  requests:
+    memory: 512Mi
+    cpu: 250m
+  limits:
+    memory: 1Gi
+    cpu: 500m
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+database:
+  host: postgres
+  port: 5432
+  name: policyforge
+
+redis:
+  host: redis
+  port: 6379
+
+probes:
+  readiness:
+    path: /actuator/health/readiness
+    port: 8080
+  liveness:
+    path: /actuator/health/liveness
+    port: 8080
