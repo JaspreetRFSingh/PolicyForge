@@ -1,0 +1,31 @@
+# Envoy External Authorization Filter Configuration
+# Use this config to enforce policies without code changes in services using Envoy service mesh.
+
+http_filters:
+  - name: envoy.filters.http.ext_authz
+    typed_config:
+      "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+      grpc_service:
+        envoy_grpc:
+          cluster_name: policyforge_grpc
+        timeout: 0.5s
+      failure_mode_allow: false
+  - name: envoy.filters.http.router
+    typed_config:
+      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+
+clusters:
+  - name: policyforge_grpc
+    connect_timeout: 0.5s
+    type: STRICT_DNS
+    lb_policy: ROUND_ROBIN
+    http2_protocol_options: {}
+    load_assignment:
+      cluster_name: policyforge_grpc
+      endpoints:
+        - lb_endpoints:
+            - endpoint:
+                address:
+                  socket_address:
+                    address: policyforge
+                    port_value: 9090
