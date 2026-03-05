@@ -19,6 +19,9 @@ buildNumber.properties
 .settings/
 .project
 .classpath
+*.swp
+*.swo
+*~
 
 # OS
 .DS_Store
@@ -32,12 +35,15 @@ logs/
 .env
 .env.local
 
-# Qwen / Claude
+# AI Assistant folders
 .qwen/
 .claude/
 
-# Docker
-*.pid
-
 # Test containers
 .testcontainers/
+
+# Misc
+*.pid
+*.bak
+commit.sh
+gitskills.md
